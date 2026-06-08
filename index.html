@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>每月車險報價台數紀錄表</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="sheet-head">
+        <div>
+          <p class="kicker">車險報價統計</p>
+          <h1>每月車險報價台數紀錄表</h1>
+        </div>
+        <div class="period-controls" aria-label="年月選擇">
+          <label>
+            <span>年份</span>
+            <input id="yearInput" type="number" min="2000" max="2100" inputmode="numeric">
+          </label>
+          <label>
+            <span>月份</span>
+            <select id="monthInput"></select>
+          </label>
+        </div>
+      </section>
+
+      <section class="summary-band" aria-label="當月統計">
+        <article class="total-card total-new">
+          <span>當月新車</span>
+          <strong id="monthNewTotal">0</strong>
+          <small>台</small>
+        </article>
+        <article class="total-card total-transfer">
+          <span>當月轉保</span>
+          <strong id="monthTransferTotal">0</strong>
+          <small>台</small>
+        </article>
+        <article class="total-card">
+          <span>當月合計</span>
+          <strong id="monthGrandTotal">0</strong>
+          <small>台</small>
+        </article>
+        <div class="actions">
+          <button id="sendLine" type="button">傳送 LINE</button>
+          <button id="exportCsv" type="button">匯出 CSV</button>
+          <button id="clearMonth" class="danger" type="button">清空本月</button>
+        </div>
+      </section>
+
+      <section class="dealer-summary" aria-label="各車商當月加總">
+        <h2>各車商當月加總</h2>
+        <div id="dealerSummaryGrid" class="dealer-summary-grid"></div>
+      </section>
+
+      <section class="table-wrap" aria-label="每日輸入表">
+        <table id="trackerTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+          <tfoot id="tableFoot"></tfoot>
+        </table>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
